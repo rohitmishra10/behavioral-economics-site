@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mind Over Premium — Behavioral Economics & Health Insurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0e0c0a;
+    --paper:     #f5f0e8;
+    --cream:     #ede8dc;
+    --rust:      #c44f2b;
+    --gold:      #c8922a;
+    --sage:      #4a7c59;
+    --slate:     #3d5a80;
+    --muted:     #7a7060;
+    --light-line:#d6d0c4;
+    --serif:     'Playfair Display', Georgia, serif;
+    --sans:      'DM Sans', sans-serif;
+    --mono:      'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8vw 8vw 6vw;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1800&q=80');
+    background-size: cover;
+    background-position: center 30%;
+    opacity: .18;
+    filter: grayscale(60%);
+  }
+
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: .4;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+    position: relative;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .hero-label::before {
+    content:''; width: 2.4rem; height: 1px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--paper);
+    position: relative;
+    max-width: 14ch;
+  }
+
+  .hero h1 em {
+    color: var(--rust);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    max-width: 52ch;
+    color: #b0a898;
+    font-size: 1.05rem;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .hero-meta {
+    margin-top: 3.5rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    position: relative;
+  }
+
+  .hero-stat span {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .hero-stat p {
+    font-size: .78rem;
+    letter-spacing: .06em;
+    color: #8a8070;
+    text-transform: uppercase;
+    margin-top: .15rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: #5a5040;
+    font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .scroll-hint::after {
+    content:'';
+    width: 1px; height: 3rem;
+    background: linear-gradient(to bottom, #5a5040, transparent);
+  }
+
+  /* ── NAV ──────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14,12,10,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a2420;
+    padding: 1rem 6vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: .8rem;
+  }
+
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .nav-brand em { color: var(--rust); font-style: italic; }
+
+  .nav-links {
+    display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #8a8070;
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── LAYOUT HELPERS ───────────────────────────────────── */
+  section { padding: 6rem 8vw; }
+  section + section { padding-top: 0; }
+
+  .section-tag {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: flex; align-items: center; gap: .7rem;
+    margin-bottom: 1.2rem;
+  }
+  .section-tag::before { content:''; width: 1.6rem; height: 1px; background: var(--rust); }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 70ch;
+    font-weight: 300;
+  }
+
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--light-line);
+    margin: 5rem 0 0;
+  }
+
+  /* ── FRAMEWORK SPLIT ──────────────────────────────────── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 3.5rem;
+    border: 3px solid var(--ink);
+  }
+
+  .framework-card {
+    padding: 2.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s;
+  }
+
+  .framework-card:hover { transform: scale(1.01); }
+
+  .framework-card.eut { background: var(--cream); }
+  .framework-card.beh { background: var(--ink); color: var(--paper); }
+
+  .framework-card h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: .9rem;
+  }
+  .framework-card.beh h3 { color: var(--gold); }
+
+  .framework-card p { font-size: .95rem; line-height: 1.75; }
+  .framework-card.beh p { color: #b0a898; }
+
+  .card-corner {
+    position: absolute; top: 1.2rem; right: 1.4rem;
+    font-size: 2.5rem; opacity: .1;
+    font-family: var(--serif);
+  }
+
+  /* ── BEHAVIORAL DRIVERS ───────────────────────────────── */
+  .drivers { background: var(--cream); }
+
+  .drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 2px;
+    margin-top: 3rem;
+    border: 2px solid var(--light-line);
+  }
+
+  .driver-block {
+    padding: 2.2rem;
+    background: var(--paper);
+    border-left: 4px solid transparent;
+    transition: border-color .25s, background .25s;
+    position: relative;
+  }
+  .driver-block:hover { background: #fff; }
+
+  .driver-block.prospect  { border-left-color: var(--rust); }
+  .driver-block.loss      { border-left-color: var(--gold); }
+  .driver-block.ambiguity { border-left-color: var(--sage); }
+  .driver-block.bias      { border-left-color: var(--slate); }
+
+  .driver-icon {
+    width: 3rem; height: 3rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .prospect  .driver-icon { background: #f5e0da; }
+  .loss      .driver-icon { background: #f5ecda; }
+  .ambiguity .driver-icon { background: #daeae0; }
+  .bias      .driver-icon { background: #d8e3ee; }
+
+  .driver-block h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: .7rem;
+  }
+
+  .driver-block p { font-size: .9rem; color: var(--muted); line-height: 1.7; }
+
+  .driver-quote {
+    margin-top: 1rem;
+    padding: .8rem 1rem;
+    border-left: 2px solid var(--light-line);
+    font-size: .83rem;
+    color: var(--ink);
+    font-style: italic;
+    background: var(--cream);
+  }
+
+  /* ── PROSPECT THEORY DEEP DIVE ────────────────────────── */
+  .pt-section { position: relative; overflow: hidden; }
+  .pt-section::before {
+    content: 'PT';
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--serif);
+    font-size: 28vw;
+    font-weight: 900;
+    color: var(--light-line);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .pt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+  }
+
+  .pt-left h2 { margin-bottom: 1.5rem; }
+  .pt-left p { font-size: .97rem; color: var(--muted); margin-bottom: 1.2rem; }
+
+  .value-fn {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .value-fn-title {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+
+  /* SVG chart */
+  .vf-svg { width: 100%; max-width: 360px; height: 220px; display: block; }
+
+  .key-pills {
+    display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem;
+  }
+
+  .pill {
+    padding: .35rem .9rem;
+    border-radius: 2rem;
+    font-size: .78rem;
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+
+  .pill.red   { background: #f5e0da; color: var(--rust); }
+  .pill.gold  { background: #f5ecda; color: #a06a10; }
+  .pill.green { background: #daeae0; color: var(--sage); }
+  .pill.blue  { background: #d8e3ee; color: var(--slate); }
+
+  /* Image feature block */
+  .img-feature {
+    position: relative; border-radius: 4px; overflow: hidden;
+  }
+  .img-feature img {
+    width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block;
+  }
+  .img-caption {
+    background: var(--ink);
+    color: #8a8070;
+    font-size: .75rem;
+    padding: .8rem 1.2rem;
+    font-family: var(--mono);
+    letter-spacing: .05em;
+  }
+
+  /* ── CASE STUDY ───────────────────────────────────────── */
+  .case-section { background: var(--ink); color: var(--paper); }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .case-block h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .case-block p { font-size: .93rem; color: #9a9080; line-height: 1.75; }
+
+  .case-arrow {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: var(--rust);
+    align-self: center;
+  }
+
+  .stat-bar {
+    margin: 1.5rem 0;
+  }
+  .bar-label {
+    display: flex; justify-content: space-between;
+    font-size: .78rem; color: #7a7060; margin-bottom: .4rem;
+  }
+  .bar-track {
+    height: 8px; background: #2a2420; border-radius: 4px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 4px;
+    animation: growBar 1.6s cubic-bezier(.25,.8,.25,1) forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @keyframes growBar {
+    to { transform: scaleX(1); }
+  }
+  .bar-fill.rust  { background: var(--rust); }
+  .bar-fill.gold  { background: var(--gold); }
+  .bar-fill.sage  { background: var(--sage); }
+
+  /* ── POLICY REMEDIES ──────────────────────────────────── */
+  .remedies { background: var(--cream); }
+
+  .remedy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 2.4rem;
+    margin-top: 3rem;
+  }
+
+  .remedy-card {
+    background: var(--paper);
+    border: 1px solid var(--light-line);
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow .25s;
+  }
+  .remedy-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); }
+
+  .remedy-num {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--light-line);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+
+  .remedy-card h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: .7rem;
+    color: var(--ink);
+  }
+
+  .remedy-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+  .remedy-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: .7rem;
+    font-family: var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .25rem .7rem;
+    border-radius: 2rem;
+  }
+  .rt-nudge  { background: #f5e0da; color: var(--rust); }
+  .rt-frame  { background: #f5ecda; color: #a06a10; }
+  .rt-commit { background: #daeae0; color: var(--sage); }
+  .rt-info   { background: #d8e3ee; color: var(--slate); }
+  .rt-auto   { background: #ede0f0; color: #7040a0; }
+  .rt-social { background: #daeae0; color: var(--sage); }
+
+  /* ── PHOTO COLLAGE ────────────────────────────────────── */
+  .collage {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 3px;
+    margin-top: 3rem;
+  }
+
+  .collage-item {
+    overflow: hidden;
+    position: relative;
+  }
+  .collage-item:first-child {
+    grid-row: 1 / 3;
+  }
+  .collage-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+    display: block;
+  }
+  .collage-item:hover img { transform: scale(1.04); }
+
+  .collage-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(14,12,10,.7) 0%, transparent 60%);
+    display: flex; align-items: flex-end;
+    padding: 1.2rem;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .collage-item:hover .collage-overlay { opacity: 1; }
+  .collage-overlay span {
+    font-size: .78rem;
+    color: #fff;
+    font-family: var(--mono);
+    letter-spacing: .07em;
+  }
+
+  /* ── CONCLUSION ───────────────────────────────────────── */
+  .conclusion {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 8rem 8vw;
+  }
+
+  .conclusion .section-tag { justify-content: center; }
+  .conclusion .section-tag::before { display: none; }
+  .conclusion h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin: auto; max-width: 20ch; }
+  .conclusion .lead { color: #8a8070; margin: 1.5rem auto 3rem; }
+
+  .conclusion-quote {
+    max-width: 56ch;
+    margin: 0 auto;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #d0c8b8;
+    line-height: 1.6;
+    position: relative;
+    padding: 0 2rem;
+  }
+  .conclusion-quote::before, .conclusion-quote::after {
+    content: '"';
+    font-size: 4rem;
+    color: var(--rust);
+    font-family: var(--serif);
+    position: absolute;
+    line-height: 1;
+  }
+  .conclusion-quote::before { top: -.5rem; left: -.5rem; }
+  .conclusion-quote::after  { content: '"'; bottom: -1.5rem; right: -.5rem; }
+
+  .attribution {
+    margin-top: 2.5rem;
+    font-size: .8rem;
+    color: #5a5040;
+    font-family: var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    background: #080604;
+    color: #3a3028;
+    padding: 2rem 8vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-size: .75rem;
+    font-family: var(--mono);
+    letter-spacing: .07em;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .7s, transform .7s;
+  }
+  .fade-up.visible {
+    opacity: 1; transform: none;
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .framework-grid { grid-template-columns: 1fr; }
+    .pt-grid        { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pt-section::before { display: none; }
+    .case-grid      { grid-template-columns: 1fr; }
+    .case-arrow     { transform: rotate(90deg); font-size: 2rem; }
+    .collage        { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .collage-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 260px; }
+    .collage-item   { height: 180px; }
+  }
+
+  @media (max-width: 560px) {
+    section         { padding: 4rem 5vw; }
+    .hero           { padding: 6rem 5vw 5rem; }
+    .collage        { grid-template-columns: 1fr; }
+    .collage-item:first-child { grid-column: auto; }
+    .drivers-grid   { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#"><em>Mind</em> Over Premium</a>
+  <ul class="nav-links">
+    <li><a href="#drivers">Drivers</a></li>
+    <li><a href="#prospect">Prospect Theory</a></li>
+    <li><a href="#case">Case Study</a></li>
+    <li><a href="#remedies">Policy Remedies</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <p class="hero-label">Behavioral Economics × Health Insurance</p>
+  <h1>Why Rational People Make <em>Irrational</em> Choices About Insurance</h1>
+  <p class="hero-sub">An actuarially fair premium that individuals should embrace — yet millions walk away. Prospect Theory, loss aversion, and present bias explain the gap between what people should do and what they actually do.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span>40–60%</span><p>Typical enrollment shortfall</p></div>
+    <div class="hero-stat"><span>2.25×</span><p>Loss aversion coefficient (Kahneman & Tversky)</p></div>
+    <div class="hero-stat"><span>↑35%</span><p>Enrollment lift from loss-frame reframing</p></div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- FRAMEWORK SPLIT -->
+<section id="framework">
+  <div class="fade-up">
+    <p class="section-tag">The Setup</p>
+    <h2>Two Worlds, One Decision</h2>
+    <p class="lead">Expected Utility Theory predicts enrollment. Reality contradicts it. Behavioral Economics explains why.</p>
+  </div>
+
+  <div class="framework-grid fade-up">
+    <div class="framework-card eut">
+      <span class="card-corner">EUT</span>
+      <h3>Expected Utility Theory</h3>
+      <p>Under the classical framework, a rational agent weighs the probability-weighted outcomes and chooses insurance when the premium equals the actuarially fair price. The reduction in variance improves overall utility for a risk-averse individual. Enrollment should be near-universal.</p>
+    </div>
+    <div class="framework-card beh">
+      <span class="card-corner">BE</span>
+      <h3>Behavioral Reality</h3>
+      <p>Actual enrollment rates fall far below predictions. Individuals misperceive probabilities, anchor on immediate costs, and treat hypothetical future illness as an abstract concept. The gap between predicted and actual uptake is the domain of behavioral economics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BEHAVIORAL DRIVERS -->
+<section class="drivers" id="drivers">
+  <div class="fade-up">
+    <p class="section-tag">Cognitive Architecture</p>
+    <h2>The Four Behavioral Drivers</h2>
+    <p class="lead">Each driver attacks a different assumption embedded in the rational-agent model.</p>
+  </div>
+
+  <div class="drivers-grid">
+    <div class="driver-block prospect fade-up">
+      <div class="driver-icon">🎯</div>
+      <h3>Prospect Theory & Probability Weighting</h3>
+      <p>People evaluate outcomes relative to a reference point, not in absolute terms. They overweight small probabilities of vivid, dramatic losses and underweight moderate-probability events like routine illness. Insurance addresses mundane risk — psychologically uncompelling.</p>
+      <div class="driver-quote">Low-probability events that lack salience are systematically underweighted, creating a gap between objective and subjective risk assessment.</div>
+    </div>
+
+    <div class="driver-block loss fade-up">
+      <div class="driver-icon">⚖️</div>
+      <h3>Loss Aversion</h3>
+      <p>The disutility of losing ₹1,000 is roughly 2.25× greater than the utility of gaining ₹1,000. Framing insurance as a "gain" (you could be covered) is weaker than framing it as loss prevention (you will bear ₹50,000 in medical costs unprotected). The same product; radically different uptake.</p>
+      <div class="driver-quote">Kahneman & Tversky (1979): losses loom larger than gains. Reframing insurance as a shield against loss exploits — rather than fights — this asymmetry.</div>
+    </div>
+
+    <div class="driver-block ambiguity fade-up">
+      <div class="driver-icon">🌫️</div>
+      <h3>Ambiguity Aversion</h3>
+      <p>People dislike unknown unknowns more than known risks. Government health schemes often carry opaque eligibility rules, unclear coverage limits, and bureaucratic complexity. When individuals cannot confidently estimate the probability of benefit, they opt out — not from laziness, but from Ellsberg-type aversion to ambiguous gambles.</p>
+      <div class="driver-quote">Ellsberg Paradox: given a choice between a known-risk urn and an ambiguous one, most people avoid the ambiguous urn even when expected values are identical.</div>
+    </div>
+
+    <div class="driver-block bias fade-up">
+      <div class="driver-icon">⏳</div>
+      <h3>Present Bias & Hyperbolic Discounting</h3>
+      <p>People discount future costs and benefits hyperbolically, placing disproportionate weight on the present. Paying a premium today is salient and painful; the risk of illness next year feels remote. This creates procrastination traps: individuals agree they should enroll "soon" but perpetually delay the immediate out-of-pocket outflow.</p>
+      <div class="driver-quote">β–δ quasi-hyperbolic model: present bias parameter β &lt; 1 creates a preference reversal between future-self planning and present-self action.</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE COLLAGE -->
+<section style="padding: 0 8vw 5rem;">
+  <div class="collage fade-up">
+    <div class="collage-item">
+      <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=900&q=80" alt="doctor consultation"/>
+      <div class="collage-overlay"><span>Healthcare decisions are never purely rational</span></div>
+    </div>
+    <div class="collage-item">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="financial documents"/>
+      <div class="collage-overlay"><span>Present cost vs. future protection</span></div>
+    </div>
+    <div class="collage-item">
+      <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=600&q=80" alt="patient in hospital"/>
+      <div class="collage-overlay"><span>Loss salience drives enrollment</span></div>
+    </div>
+    <div class="collage-item">
+      <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80" alt="form filling insurance"/>
+      <div class="collage-overlay"><span>Friction amplifies present bias</span></div>
+    </div>
+    <div class="collage-item">
+      <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=600&q=80" alt="policy paper"/>
+      <div class="collage-overlay"><span>Framing changes everything</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSPECT THEORY DEEP DIVE -->
+<section class="pt-section" id="prospect">
+  <div class="pt-grid">
+    <div class="pt-left fade-up">
+      <p class="section-tag">Kahneman & Tversky, 1979</p>
+      <h2>Prospect Theory Unpacked</h2>
+      <p>Prospect Theory replaces the linear utility function of EUT with an S-shaped value function, concave for gains and convex for losses, steeper below the reference point. It also replaces objective probabilities with decision weights that overweight tails.</p>
+      <p>For health insurance, the reference point is current health. Illness represents a loss. A premium paid upfront is also a loss relative to the status quo — creating a psychological conflict between two loss domains.</p>
+      <p>This is the core paradox: <strong>both the risk and the remedy feel like losses.</strong> The insurer must make one loss feel smaller than the other, which is why reframing as "loss protection" works — it shifts the reference point to the uninsured state.</p>
+
+      <div class="key-pills" style="margin-top: 2rem;">
+        <span class="pill red">S-shaped value function</span>
+        <span class="pill gold">Probability weighting</span>
+        <span class="pill green">Reference dependence</span>
+        <span class="pill blue">Diminishing sensitivity</span>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <div class="value-fn">
+        <div class="value-fn-title">Value Function — Kahneman & Tversky</div>
+        <svg class="vf-svg" viewBox="0 0 340 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- axes -->
+          <line x1="170" y1="10" x2="170" y2="210" stroke="#3a3028" stroke-width="1.5"/>
+          <line x1="10"  y1="110" x2="330" y2="110" stroke="#3a3028" stroke-width="1.5"/>
+          <!-- axis labels -->
+          <text x="340" y="116" fill="#5a5040" font-size="10" font-family="monospace">Outcomes</text>
+          <text x="175"  y="8"  fill="#5a5040" font-size="10" font-family="monospace">Value</text>
+          <text x="155"  y="123" fill="#5a5040" font-size="9"  font-family="monospace">0</text>
+          <!-- gains curve (concave) -->
+          <path d="M170,110 Q210,70 280,45 Q310,38 325,36"
+                stroke="#c8922a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- losses curve (convex, steeper) -->
+          <path d="M170,110 Q130,150 60,185 Q32,195 20,198"
+                stroke="#c44f2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- dashed reference lines -->
+          <line x1="170" y1="110" x2="230" y2="110" stroke="#5a5040" stroke-dasharray="4 3" stroke-width="1"/>
+          <line x1="170" y1="110" x2="110" y2="110" stroke="#5a5040" stroke-dasharray="4 3" stroke-width="1"/>
+          <!-- annotations -->
+          <text x="190" y="58" fill="#c8922a" font-size="9" font-family="monospace">GAINS</text>
+          <text x="25"  y="175" fill="#c44f2b" font-size="9" font-family="monospace">LOSSES</text>
+          <text x="185" y="95"  fill="#c44f2b" font-size="8" font-family="monospace">Steeper</text>
+          <text x="185" y="105" fill="#c44f2b" font-size="8" font-family="monospace">below 0</text>
+          <!-- loss aversion arrow -->
+          <line x1="230" y1="68" x2="230" y2="150" stroke="#ffffff22" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="235" y="110" fill="#5a5040" font-size="8" font-family="monospace">λ ≈ 2.25</text>
+        </svg>
+      </div>
+
+      <div style="margin-top: 2.4rem;">
+        <div class="img-feature">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="thinking person decision"/>
+          <div class="img-caption">// Subjective value diverges from objective probability</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-section" id="case">
+  <div class="fade-up">
+    <p class="section-tag" style="color: var(--gold);">Empirical Evidence</p>
+    <h2 style="color: var(--paper);">Gain Frame vs. Loss Frame: The Enrollment Gap</h2>
+    <p class="lead">Identical actuarially fair premium. Radically different enrollment. Only the framing changed.</p>
+  </div>
+
+  <div class="case-grid fade-up">
+    <div class="case-block">
+      <h3 style="color: #c0b8a8;">🔵 Gain Framing</h3>
+      <p>"Enroll today and gain access to comprehensive healthcare coverage."</p>
+      <div class="stat-bar">
+        <div class="bar-label"><span>Enrollment rate</span><span>31%</span></div>
+        <div class="bar-track"><div class="bar-fill rust" style="width:31%"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="bar-label"><span>Decision latency (avg. days)</span><span>24</span></div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:80%"></div></div>
+      </div>
+      <p style="margin-top:1.2rem; font-size:.85rem;">Participants anchor on the premium as a loss relative to their current wallet. Future health benefit is discounted hyperbolically. The positive framing doesn't override present-biased premium aversion.</p>
+    </div>
+
+    <div class="case-arrow">→</div>
+
+    <div class="case-block">
+      <h3 style="color: var(--gold);">🔴 Loss Framing</h3>
+      <p>"Without insurance, a single hospitalization costs ₹48,000 out of pocket on average."</p>
+      <div class="stat-bar">
+        <div class="bar-label"><span>Enrollment rate</span><span>67%</span></div>
+        <div class="bar-track"><div class="bar-fill sage" style="width:67%"></div></div>
+      </div>
+      <div class="stat-bar">
+        <div class="bar-label"><span>Decision latency (avg. days)</span><span>8</span></div>
+        <div class="bar-track"><div class="bar-fill gold" style="width:27%"></div></div>
+      </div>
+      <p style="margin-top:1.2rem; font-size:.85rem;">Anchoring the reference point on uninsured status makes the premium feel like a small certain loss that prevents a large uncertain loss. Loss aversion works for the insurer. The steeper convex curve in losses amplifies the perceived benefit of coverage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY REMEDIES -->
+<section class="remedies" id="remedies">
+  <div class="fade-up">
+    <p class="section-tag">Evidence-Based Interventions</p>
+    <h2>Six Policy Remedies</h2>
+    <p class="lead">Each remedy targets a specific behavioral failure. Together they form a comprehensive nudge architecture.</p>
+  </div>
+
+  <div class="remedy-grid">
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">01</div>
+      <h3>Loss-Frame Reframing</h3>
+      <p>Redesign all government communications to anchor on the financial catastrophe of being uninsured. Quantify the median hospitalization cost. Use concrete rupee figures, not percentage coverage. The message: "You already face this risk. Insurance makes it manageable."</p>
+      <span class="remedy-tag rt-frame">Prospect Theory</span>
+    </div>
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">02</div>
+      <h3>Auto-Enrollment with Opt-Out</h3>
+      <p>Shift the default from opt-in to opt-out. Behavioral inertia — the same force that causes procrastination — now works in favor of enrollment. Employees enrolled by default in employer health plans show 40–50% higher persistent coverage than opt-in schemes.</p>
+      <span class="remedy-tag rt-auto">Default Nudge</span>
+    </div>
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">03</div>
+      <h3>Commitment Devices</h3>
+      <p>Allow individuals to pre-commit to future enrollment ("I will enroll on April 1") or set premium payments to auto-debit from salary. Commitment devices exploit the gap between the patient future-self (who wants insurance) and the impatient present-self (who avoids the premium).</p>
+      <span class="remedy-tag rt-commit">Present Bias</span>
+    </div>
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">04</div>
+      <h3>Simplification & Transparency</h3>
+      <p>Reduce ambiguity by publishing clear, one-page eligibility summaries, plain-language benefit descriptions, and guaranteed coverage claim rates. Ambiguity aversion dissolves when individuals can form confident probability estimates of receiving benefits.</p>
+      <span class="remedy-tag rt-info">Ambiguity Aversion</span>
+    </div>
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">05</div>
+      <h3>Social Proof & Peer Norms</h3>
+      <p>Communicate enrollment rates among peers: "84% of households in your district are already enrolled." Social norm nudges shift subjective probability assessments upward and reduce the stigma of engaging with government health schemes.</p>
+      <span class="remedy-tag rt-social">Herding Bias</span>
+    </div>
+
+    <div class="remedy-card fade-up">
+      <div class="remedy-num">06</div>
+      <h3>Salience-Based Reminders</h3>
+      <p>Trigger enrollment reminders immediately after salient health events — a relative's illness, a news story about hospital bills, a medical check-up. Availability heuristics make risk vivid in these windows. Timely outreach converts heightened risk salience into action before it fades.</p>
+      <span class="remedy-tag rt-nudge">Availability Heuristic</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <p class="section-tag">Synthesis</p>
+  <h2>The Policy Implication</h2>
+  <p class="lead">Behavioral design is not manipulation — it is meeting people where their cognitive architecture actually is.</p>
+
+  <div class="conclusion-quote fade-up">
+    Designing good policy means understanding that humans are not homo economicus. They are predictably irrational — and that predictability is precisely what evidence-based behavioral interventions can leverage.
+  </div>
+
+  <p class="attribution" style="margin-top: 4rem;">Daniel Kahneman · Amos Tversky · Richard Thaler · Cass Sunstein</p>
+
+  <div style="margin-top: 4rem; display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;" class="fade-up">
+    <div style="text-align:center; padding:1.5rem 2.5rem; border:1px solid #2a2420; border-radius:2px;">
+      <div style="font-family:var(--serif);font-size:2.2rem;color:var(--gold);font-weight:700;">EUT</div>
+      <div style="font-size:.75rem;color:#5a5040;margin-top:.3rem;font-family:var(--mono);">Assumes rationality</div>
+    </div>
+    <div style="display:flex;align-items:center;color:#3a3028;font-size:1.5rem;">→</div>
+    <div style="text-align:center; padding:1.5rem 2.5rem; border:1px solid #2a2420; border-radius:2px;">
+      <div style="font-family:var(--serif);font-size:2.2rem;color:var(--rust);font-weight:700;">BE</div>
+      <div style="font-size:.75rem;color:#5a5040;margin-top:.3rem;font-family:var(--mono);">Maps reality</div>
+    </div>
+    <div style="display:flex;align-items:center;color:#3a3028;font-size:1.5rem;">→</div>
+    <div style="text-align:center; padding:1.5rem 2.5rem; border:1px solid var(--rust); border-radius:2px; background: rgba(196,79,43,.07);">
+      <div style="font-family:var(--serif);font-size:2.2rem;color:var(--paper);font-weight:700;">Nudge</div>
+      <div style="font-size:.75rem;color:var(--rust);margin-top:.3rem;font-family:var(--mono);">Bridges the gap</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Mind Over Premium — Behavioral Economics & Health Policy</span>
+  <span>Prospect Theory · Loss Aversion · Ambiguity Aversion · Present Bias</span>
+</footer>
+
+<script>
+  // Intersection observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
